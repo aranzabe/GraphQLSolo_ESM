@@ -107,7 +107,57 @@
 			"response": []
 		},
 		{
+			"name": "persona Añadir copia",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "mutation AgregarPersona($id:Int!, $nombre: String!) {\n  agregarPersona(id: $id, nombre: $nombre) {\n    id\n    nombre\n  }\n}\n",
+						"variables": "{\n  \"id\": 712,\n  \"nombre\":\"DAW2\"\n}"
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/graphql",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "persona Actualizar",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "mutation ActualizarPersona($id: Int!, $nombre: String, $edad: Int) {\n  actualizarPersona(id: $id, nombre: $nombre, edad: $edad) {\n    nombre\n    edad\n  }\n}\n",
+						"variables": "{\n  \"id\": 1,\n  \"nombre\":\"DATRA1\",\n  \"edad\":1800\n}"
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/graphql",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "persona Actualizar copiq",
 			"request": {
 				"method": "POST",
 				"header": [],
