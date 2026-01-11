@@ -19,7 +19,7 @@ const resolvers = {
         }
     },
     Mutation: {
-        agregarPersona: (_, { id, nombre, edad }) => {
+        agregarPersona: (_, { id, nombre, edad = 0 }) => {
             try {
                 const persona = new Persona(id, nombre, edad);
                 addPersona(persona);

@@ -14,7 +14,7 @@
 				"body": {
 					"mode": "graphql",
 					"graphql": {
-						"query": "query {\n  personas {\n    nombre\n    id\n  }\n}",
+						"query": "query {\n  personas {\n    nombre\n    id\n    edad\n  }\n}",
 						"variables": ""
 					}
 				},
@@ -90,7 +90,7 @@
 					"mode": "graphql",
 					"graphql": {
 						"query": "mutation AgregarPersona($id:Int!, $nombre: String!, $edad: Int!) {\n  agregarPersona(id: $id, nombre: $nombre, edad: $edad) {\n    id\n    nombre\n  }\n}\n",
-						"variables": "{\n  \"id\": 7,\n  \"nombre\":\"DAW1\",\n  \"edad\":18\n}"
+						"variables": "{\n  \"id\": 72,\n  \"nombre\":\"DAW2\",\n  \"edad\":18\n}"
 					}
 				},
 				"url": {
@@ -115,7 +115,7 @@
 					"mode": "graphql",
 					"graphql": {
 						"query": "mutation ActualizarPersona($id: Int!, $nombre: String, $edad: Int) {\n  actualizarPersona(id: $id, nombre: $nombre, edad: $edad) {\n    nombre\n    edad\n  }\n}\n",
-						"variables": "{\n  \"id\": 1,\n  \"nombre\":\"DATR1\",\n  \"edad\":180\n}"
+						"variables": "{\n  \"id\": 1,\n  \"nombre\":\"DATRA1\",\n  \"edad\":1800\n}"
 					}
 				},
 				"url": {
