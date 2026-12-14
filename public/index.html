@@ -1,21 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cliente GraphQL</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    button { padding: 8px 12px; cursor: pointer; }
+    #resultado {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 16px;
+      min-height: 48px;
+      white-space: pre-line;
+      background: #fafafa;
+    }
+  </style>
 </head>
 <body>
 
   <h1>Cliente GraphQL</h1>
 
-  <button onclick="obtenerPersonas()">Obtener Personas</button>
-  <button onclick="obtenerPersonaPorId()">Obtener Persona por ID</button>
-  <button onclick="agregarPersona()">Agregar Persona</button>
-  <button onclick="eliminarPersona()">Eliminar Persona</button>
-  <button onclick="actualizarPersona()">Actualizar Persona</button>
+  <div class="acciones">
+    <button onclick="obtenerPersonas()">Obtener personas</button>
+    <button onclick="obtenerPersonaPorId()">Obtener persona por ID</button>
+    <button onclick="agregarPersona()">Agregar persona</button>
+    <button onclick="eliminarPersona()">Eliminar persona</button>
+    <button onclick="actualizarPersona()">Actualizar persona</button>
+  </div>
 
-  <div id="resultado"></div>
+  <div id="resultado">Pulsa un botón para lanzar una operación.</div>
 
   <script>
     const enviarConsulta = async (query, variables = {}) => {
@@ -31,8 +46,7 @@
           }),
         });
 
-        const data = await response.json();
-        return data;
+        return await response.json();
       } catch (error) {
         console.error('Error al enviar la consulta GraphQL:', error);
         return { errors: [{ message: 'Error al enviar la consulta GraphQL' }] };
@@ -55,8 +69,12 @@
     };
 
     const obtenerPersonaPorId = async () => {
-      const id = parseInt(prompt('Ingrese el ID de la persona:'));
-      console.log(id);
+      const id = parseInt(prompt('Ingrese el ID de la persona:'), 10);
+      if (Number.isNaN(id)) {
+        mostrarMensaje('Debes introducir un ID numérico.');
+        return;
+      }
+
       const query = `
         query($id: Int!) {
           persona(id: $id) {
@@ -67,45 +85,61 @@
         }
       `;
 
-      const variables = { id };
-      const data = await enviarConsulta(query, variables);
+      const data = await enviarConsulta(query, { id });
       mostrarResultado(data);
     };
 
     const agregarPersona = async () => {
-      const id = parseInt(prompt('Ingrese el ID de la persona:'));
+      const id = parseInt(prompt('Ingrese el ID de la persona:'), 10);
       const nombre = prompt('Ingrese el nombre de la persona:');
-      const edad = parseInt(prompt('Ingrese la edad de la persona:'));
+      const edad = parseInt(prompt('Ingrese la edad de la persona:'), 10);
+
+      if (Number.isNaN(id) || !nombre || Number.isNaN(edad)) {
+        mostrarMensaje('Debes introducir un ID, un nombre y una edad válidos.');
+        return;
+      }
+
       const query = `
         mutation($id: Int!, $nombre: String!, $edad: Int!) {
           agregarPersona(id: $id, nombre: $nombre, edad: $edad) {
             id
+            nombre
+            edad
           }
         }
       `;
 
-      const variables = { id, nombre, edad };
-      const data = await enviarConsulta(query, variables);
+      const data = await enviarConsulta(query, { id, nombre, edad });
       mostrarResultado(data);
     };
 
     const eliminarPersona = async () => {
-      const id = parseInt(prompt('Ingrese el ID de la persona a eliminar:'));
+      const id = parseInt(prompt('Ingrese el ID de la persona a eliminar:'), 10);
+      if (Number.isNaN(id)) {
+        mostrarMensaje('Debes introducir un ID numérico.');
+        return;
+      }
+
       const query = `
         mutation($id: Int!) {
           eliminarPersona(id: $id)
         }
       `;
 
-      const variables = { id };
-      const data = await enviarConsulta(query, variables);
+      const data = await enviarConsulta(query, { id });
       mostrarResultado(data);
     };
 
     const actualizarPersona = async () => {
-      const id = parseInt(prompt('Ingrese el ID de la persona a actualizar:'));
+      const id = parseInt(prompt('Ingrese el ID de la persona a actualizar:'), 10);
       const nombre = prompt('Ingrese el nuevo nombre de la persona:');
-      const edad = parseInt(prompt('Ingrese la nueva edad de la persona:'));
+      const edad = parseInt(prompt('Ingrese la nueva edad de la persona:'), 10);
+
+      if (Number.isNaN(id) || !nombre || Number.isNaN(edad)) {
+        mostrarMensaje('Debes introducir un ID, un nombre y una edad válidos.');
+        return;
+      }
+
       const query = `
         mutation($id: Int!, $nombre: String, $edad: Int) {
           actualizarPersona(id: $id, nombre: $nombre, edad: $edad) {
@@ -116,19 +150,74 @@
         }
       `;
 
-      const variables = { id, nombre, edad };
-      const data = await enviarConsulta(query, variables);
+      const data = await enviarConsulta(query, { id, nombre, edad });
       mostrarResultado(data);
+    };
+
+    const mostrarMensaje = (mensaje) => {
+      document.getElementById('resultado').textContent = mensaje;
+    };
+
+    const formatearPersona = (persona) => {
+      if (!persona) {
+        return 'No se encontró la persona.';
+      }
+
+      return [
+        `ID: ${persona.id}`,
+        `Nombre: ${persona.nombre}`,
+        `Edad: ${persona.edad}`
+      ].join('\n');
     };
 
     const mostrarResultado = (data) => {
       const resultadoDiv = document.getElementById('resultado');
 
-      if (data.errors) {
-        resultadoDiv.innerHTML = `Error: ${JSON.stringify(data.errors, null, 2)}`;
-      } else {
-        resultadoDiv.innerHTML = JSON.stringify(data.data, null, 2);
+      if (data.errors && data.errors.length) {
+        resultadoDiv.textContent = data.errors
+          .map((error, index) => `Error ${index + 1}: ${error.message}`)
+          .join('\n');
+        return;
       }
+
+      const resultado = data.data || {};
+      const lineas = [];
+
+      if (Array.isArray(resultado.personas)) {
+        lineas.push('Personas:');
+        if (resultado.personas.length === 0) {
+          lineas.push('- No hay personas registradas.');
+        } else {
+          resultado.personas.forEach((persona, index) => {
+            lineas.push(`${index + 1}. ID: ${persona.id} | Nombre: ${persona.nombre} | Edad: ${persona.edad}`);
+          });
+        }
+      }
+
+      if (Object.prototype.hasOwnProperty.call(resultado, 'persona')) {
+        lineas.push('Persona:');
+        lineas.push(formatearPersona(resultado.persona));
+      }
+
+      if (resultado.agregarPersona) {
+        lineas.push('Persona agregada:');
+        lineas.push(formatearPersona(resultado.agregarPersona));
+      }
+
+      if (resultado.actualizarPersona) {
+        lineas.push('Persona actualizada:');
+        lineas.push(formatearPersona(resultado.actualizarPersona));
+      }
+
+      if (Object.prototype.hasOwnProperty.call(resultado, 'eliminarPersona')) {
+        lineas.push(`Persona eliminada: ${resultado.eliminarPersona ? 'Sí' : 'No'}`);
+      }
+
+      if (lineas.length === 0) {
+        lineas.push('No se recibieron datos.');
+      }
+
+      resultadoDiv.textContent = lineas.join('\n');
     };
   </script>
 

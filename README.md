@@ -254,6 +254,89 @@ Esto permite:
 
 ---
 
+## ▶️ Ejecución del ejemplo
+
+1. Instala dependencias:
+   ```bash
+   npm install
+   ```
+2. Revisa el archivo `.env`:
+   ```env
+   PORT=9090
+   URL="http://localhost"
+   ```
+3. Inicia el servidor:
+   ```bash
+   npm run dev
+   ```
+4. Endpoints disponibles:
+   - Cliente web: `http://localhost:9090/`
+   - API GraphQL: `http://localhost:9090/graphql`
+
+## 🧪 Cómo probar la API
+
+Puedes probar el ejemplo de dos formas:
+
+- **Cliente web incluido**: abre `http://localhost:9090/` y usa los botones para lanzar queries y mutations.
+- **Postman**: importa la colección `GraphQL solo.postman_collection.json`.
+
+### Ejemplos de consultas
+
+```graphql
+query {
+  personas {
+    id
+    nombre
+    edad
+  }
+}
+```
+
+```graphql
+query ($id: Int!) {
+  persona(id: $id) {
+    id
+    nombre
+    edad
+  }
+}
+```
+
+### Ejemplos de mutaciones
+
+```graphql
+mutation {
+  agregarPersona(id: 4, nombre: "Ana", edad: 25) {
+    id
+    nombre
+    edad
+  }
+}
+```
+
+```graphql
+mutation {
+  actualizarPersona(id: 4, nombre: "Ana María", edad: 26) {
+    id
+    nombre
+    edad
+  }
+}
+```
+
+```graphql
+mutation {
+  eliminarPersona(id: 4)
+}
+```
+
+## ⚠️ Observaciones
+
+- Los datos se guardan en memoria, por lo que se pierden al reiniciar el servidor.
+- La API valida casos básicos como IDs duplicados o personas inexistentes.
+- En GraphQL, aunque ocurra un error, la respuesta suele devolverse en JSON con una propiedad `errors`.
+- Este ejemplo usa Apollo Server con Express y un único endpoint (`/graphql`), lo que simplifica la organización de la API.
+
 ## 📌 Conclusión
 
 Este ejemplo muestra un **CRUD completo con GraphQL**, usando:

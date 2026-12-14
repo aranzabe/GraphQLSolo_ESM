@@ -1,10 +1,10 @@
 import { Persona } from '../models/Persona.js';
 
 let valores = [
-    new Persona(0, 'Noelia', 18),
-    new Persona(1, 'Jaime', 20),
-    new Persona(2, 'Diego', 21),
-    new Persona(3, 'Crisitna', 22)
+    new Persona(0, 'Miguel', 18),
+    new Persona(1, 'Francisco', 20),
+    new Persona(2, 'Daniel', 21),
+    new Persona(3, 'Juan', 22)
 ];
 
 const addPersona = (p) => {
