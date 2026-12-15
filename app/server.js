@@ -19,14 +19,26 @@ class Server {
         this.middlewares();
 
         //Configurar ApolloServer con plugin para errores
+        /*
+        - typeDefs: define los tipos, consultas y mutaciones permitidos en GraphQL.
+        - resolvers: contiene las funciones que ejecutan las consultas y mutaciones.
+        - plugins: permite añadir funcionalidades al ciclo de vida de las peticiones GraphQL.
+        */
         this.serverGraphQL = new ApolloServer({
             typeDefs,
             resolvers,
             plugins: [
                 {
-                    async requestDidStart() {
+                    async requestDidStart() { //Este método se ejecuta cuando Apollo Server comienza a procesar una petición GraphQL. 
+                                              //Devuelve un objeto con otros métodos que se ejecutarán en momentos posteriores de esa misma petición.
                         return {
                             async willSendResponse({ response, errors }) {
+                                /*
+                                Este método se ejecuta justo antes de enviar la respuesta GraphQL al cliente.
+                                Recibe información de la petición. Aquí utilizas la desestructuración de objetos de JavaScript para obtener dos propiedades:
+                                - response: contiene la respuesta que Apollo va a enviar.
+                                - errors: contiene los errores producidos durante la ejecución de GraphQL, si los hay.
+                                */
                                 if (errors) {
                                     response.body.singleResult.errors = errors.map(err => ({
                                         message: err.message
@@ -57,6 +69,9 @@ class Server {
     }
 
 
+    /*
+    Este método se encarga de conectar Apollo Server con Express, de manera que las peticiones GraphQL que lleguen a una determinada ruta sean gestionadas por Apollo.
+    */
     applyGraphQLMiddleware() {
         this.app.use(this.graphQLPath , express.json(), expressMiddleware(this.serverGraphQL));
     }

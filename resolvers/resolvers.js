@@ -10,6 +10,7 @@ const resolvers = {
                 throw new Error("Error al obtener las personas.");
             }
         },
+        //El primer argumento se ignora (resultado del resolver padre), el segundo argumento contiene los argumentos de la mutación.
         persona: (_, { id }) => {
             try {
                 return getPersona(id);
@@ -19,6 +20,7 @@ const resolvers = {
         }
     },
     Mutation: {
+        //El primer argumento se ignora (resultado del resolver padre), el segundo argumento contiene los argumentos de la mutación.
         agregarPersona: (_, { id, nombre, edad = 0 }) => {
             try {
                 const persona = new Persona(id, nombre, edad);
